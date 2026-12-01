@@ -2,7 +2,10 @@
 #include <stdlib.h>
 #include <time.h>
 
-
+/**
+ * affiche la grille de morpion
+ * @param tab
+ */
 void affichage(char tab[3][3]) {
     for (int i = 0; i < 3; i++) {
         printf(" %c | %c | %c \n", tab[i][0], tab[i][1], tab[i][2]);
@@ -13,6 +16,12 @@ void affichage(char tab[3][3]) {
 }
 
 
+/**
+ * joue le coup que le joueur souhaite jouer si il est disponible
+ * @param tab
+ * @param joueur
+ * @return true
+ */
 bool placement_joueur(char tab[3][3], char joueur) {
     int x, y;
     while (true) {
@@ -28,6 +37,12 @@ bool placement_joueur(char tab[3][3], char joueur) {
 }
 
 
+/**
+ * un bot qui joue aléatoirement
+ * @param tab
+ * @param joueur
+ * @return true
+ */
 bool bot(char tab[3][3],char joueur) {
     while (true) {
         int x = rand() % 3 + 1;
@@ -40,7 +55,15 @@ bool bot(char tab[3][3],char joueur) {
     }
 }
 
+
+/**
+ *Condition de victoir des deux joueur
+ *@param tab
+ *@param joueur
+ *@return true
+ */
 bool resultat(char tab[3][3],char joueur[2]) {
+    /*Condition pour que le Joueur 1 gagne */
     if ((tab[0][0] == 'X' && tab[0][1] == 'X' && tab[0][2] == 'X') ||
         (tab[1][0] == 'X' && tab[1][1] == 'X' && tab[1][2] == 'X') ||
         (tab[2][0] == 'X' && tab[2][1] == 'X' && tab[2][2] == 'X') ||
@@ -53,6 +76,7 @@ bool resultat(char tab[3][3],char joueur[2]) {
         printf("Le joueur %c a gagne !!\n",joueur[0]);
         return true;
     }
+    /*Condition pour que le Joueur 2 gagne  */
     if ((tab[0][0] == 'O' && tab[0][1] == 'O' && tab[0][2] == 'O') ||
         (tab[1][0] == 'O' && tab[1][1] == 'O' && tab[1][2] == 'O') ||
         (tab[2][0] == 'O' && tab[2][1] == 'O' && tab[2][2] == 'O') ||
@@ -70,41 +94,72 @@ bool resultat(char tab[3][3],char joueur[2]) {
 }
 
 
+/**
+ *Déroulement de la partie :
+ * 1 Pour jouer contre un ordinateur
+ * 2 Pour jouer a deux sur un apareil
+ * @param tab
+ * @param joueur
+ */
 void partie(char tab[3][3], char joueur[2]) {
     int j;
     bool victoir = false;
+    /*Choix du mode de jeux */
     printf("Choisir le mode de jeux : Solo/duo (1,2)\n");
     scanf("%i",&j);
+    /*Déroulement d'une partie a 2 */
     if (j == 2) {
         for (int i = 0; i < 9; i++) {
+            /*
+             *Fait jouer les joueurs chaqu'un leur tour
+             * Si i est pair joueur 1 joue
+             * Si i est impair joueur 2 joue
+             */
             placement_joueur(tab, joueur[i % 2]);
             affichage(tab);
             if (resultat(tab, joueur) == true) {
+                /*
+                 *Vérifie si quelqu'un a ganger
+                 * Si quelqu'un a gagner la partie est fini et la boucle s'arrete ('break')
+                 */
                 victoir = true;
                 break;
+
             }
             }
         if (victoir != true) {
             printf("Egalite !\n");
             }
         }
+    /*Déroulement d'une partie contre un bot */
     if (j == 1) {
 
         for (int i=0; i<9; i++) {
+            /*
+             * i est pair le joueur joue
+             * i est impair le bot joue
+             */
             if (i % 2==0) {
+                /*Le joueur joue*/
                 placement_joueur(tab, joueur[i % 2]);
                 affichage(tab);
             }
             else if (i % 2==1) {
+                /*Le bot joue */
                 bot(tab, joueur[i % 2]);
                 affichage(tab);
             }
             if (resultat(tab, joueur) == true) {
+                /*
+                 *Vérifie si quelqu'un a ganger
+                 * Si quelqu'un a gagner la partie est fini et la boucle s'arrete ('break')
+                 */
                 victoir = true;
                 break;
             }
         }
         if (victoir != true) {
+            /*Si personne n'a gagner afficher Egaliter */
             printf("Egalite !\n");
         }
     }
@@ -113,7 +168,7 @@ void partie(char tab[3][3], char joueur[2]) {
 
 int main(void) {
     char tab[3][3];
-    char joueur_1 = 'X', joueur_2 = 'O';
+    char joueur_1 = 'X', joueur_2 = 'O'; /* Choix de symbole utiliser par les joueur  */
     char joueur[2] = {joueur_1, joueur_2};
     srand(time(NULL));
 
@@ -124,6 +179,7 @@ int main(void) {
         }
     }
 
+    /* Lancement de la Partie  */
     partie(tab,joueur);
 
 
