@@ -80,7 +80,7 @@ bool placement_joueur(char tab[3][3], char joueur) {
 * @param joueur caractere d'un joueur
 * @return true
 */
-bool bot(char tab[3][3],char joueur) {
+bool bot_t1(char tab[3][3],char joueur) {
     while (true) {
         int x = rand() % 3 + 1;
         int y = rand() % 3 + 1;
@@ -93,6 +93,57 @@ bool bot(char tab[3][3],char joueur) {
 }
 
 /**
+ * @briel bot qui ne joue pas aleatoirement mais de manière un peu reflechis
+ * @param tab tableau 3x3
+ * @param player caractere d'un joueur
+ * @param joueur tableau de joueur
+ * @return
+ */
+bool bot_t2(char tab[3][3],char player , char joueur[2] ){
+    for (int i=1; i>=0;i--){
+        for (int y=0; y<3;y++) {
+            /*Contre ou gagne linéaire*/
+            if(tab[y][0] == joueur[i] && tab[y][1] == joueur[i] && tab[y][2] == ' '){tab[y][2]=player;return true;}
+            if(tab[y][2] == joueur[i] && tab[y][1] == joueur[i] && tab[y][0] == ' '){tab[y][0]=player;return true;}
+            if(tab[y][0] == joueur[i] && tab[y][2] == joueur[i] && tab[y][1] == ' '){tab[y][1]=player;return true;}
+
+            if(tab[0][y] == joueur[i] && tab[1][y] == joueur[i] && tab[2][y] == ' '){tab[2][y]=player;return true;}
+            if(tab[2][y] == joueur[i] && tab[1][y] == joueur[i] && tab[0][y] == ' '){tab[0][y]=player;return true;}
+            if(tab[0][y] == joueur[i] && tab[2][y] == joueur[i] && tab[1][y] == ' '){tab[1][y]=player;return true;}
+        }
+        /*Contre ou gagne diagonal*/
+        if (tab[0][0] == joueur[i] && tab[1][1] == joueur[i] && tab[2][2] == ' '){tab[2][2]=player;return true;}
+        if (tab[2][2] == joueur[i] && tab[1][1] == joueur[i] && tab[0][0] == ' '){tab[0][0]= player;return true;}
+        if (tab[2][2] == joueur[i] && tab[0][0] == joueur[i] && tab[1][1] == ' '){tab[1][1]= player;return true;}
+
+        if (tab[0][2] == joueur[i] && tab[1][1] == joueur[i] && tab[2][0] == ' '){tab[2][0]=player;return true;}
+        if (tab[2][0] == joueur[i] && tab[1][1] == joueur[i] && tab[0][2] == ' '){tab[0][2]= player;return true;}
+        if (tab[2][0] == joueur[i] && tab[0][2] == joueur[i] && tab[1][1] == ' '){tab[1][1]= player;return true;}
+
+    }
+    return bot_t1(tab, player);
+}
+
+/**
+ * @brief Choix de difficulté entre les botes
+ * @return
+ */
+int difficulter(void) {
+    int d;
+    /*Choix de la difficulter  */
+    while (true) {
+        /*Protection */
+        printf("Choisir la difficulter du bot : Facile/Difficile (1,2)\n");
+        scanf("%i",&d);
+
+        if (d == 1 || d == 2) {
+            return d;
+        }
+        else{printf("Le choix est invalide\n");}
+    }
+}
+
+/**
     * @brief Condition de victoir des deux joueur
     * @param tab tableau 3x3
     * @param joueur tableau de joueur
@@ -100,41 +151,30 @@ bool bot(char tab[3][3],char joueur) {
     * @return true
     */
 bool resultat(char tab[3][3],char joueur[2],int score[2]) {
-    /*Condition pour que le Joueur 1 gagne */
-    if ((tab[0][0] == 'X' && tab[0][1] == 'X' && tab[0][2] == 'X') ||
-        (tab[1][0] == 'X' && tab[1][1] == 'X' && tab[1][2] == 'X') ||
-        (tab[2][0] == 'X' && tab[2][1] == 'X' && tab[2][2] == 'X') ||
-        (tab[0][0] == 'X' && tab[1][0] == 'X' && tab[2][0] == 'X') ||
-        (tab[0][1] == 'X' && tab[1][1] == 'X' && tab[2][1] == 'X') ||
-        (tab[0][2] == 'X' && tab[1][2] == 'X' && tab[2][2] == 'X') ||
-        (tab[0][0] == 'X' && tab[1][1] == 'X' && tab[2][2] == 'X') ||
-        (tab[0][2] == 'X' && tab[1][1] == 'X' && tab[2][0] == 'X')) {
-        score[0]++;
-        printf("__________________________\n");
-        printf("Le joueur %c a gagne !!\n",joueur[0]);
-        affichage_score(score,joueur);
-        printf("__________________________\n");
-        return true;
+    bool gagner= false;
+    for (int i=0; i<2;i++){
+        for (int y=0 ;y<3;y++){
+            if (tab[y][0] == joueur[i] && tab[y][1] == joueur[i] && tab[y][2] == joueur[i] ||
+            tab[0][y] == joueur[i] && tab[1][y] == joueur[i] && tab[2][y] == joueur[i]){
+                gagner = true; }
+
+            if (tab[0][0] == joueur[i] && tab[1][1] == joueur[i] && tab[2][2] == joueur[i] ||
+            tab[0][2] == joueur[i] && tab[1][1] == joueur[i] && tab[2][0] == joueur[i]){
+                gagner =true;}
+
+            if (gagner){
+                score[i]++;
+                printf("__\n");
+                printf("Le joueur %c a gagne !!\n",joueur[i]);
+                affichage_score(score,joueur);
+                printf("__\n");
+                return true;
+            }
+        }
     }
-    /*Condition pour que le Joueur 2 gagne  */
-    if ((tab[0][0] == 'O' && tab[0][1] == 'O' && tab[0][2] == 'O') ||
-        (tab[1][0] == 'O' && tab[1][1] == 'O' && tab[1][2] == 'O') ||
-        (tab[2][0] == 'O' && tab[2][1] == 'O' && tab[2][2] == 'O') ||
-        (tab[0][0] == 'O' && tab[1][0] == 'O' && tab[2][0] == 'O') ||
-        (tab[0][1] == 'O' && tab[1][1] == 'O' && tab[2][1] == 'O') ||
-        (tab[0][2] == 'O' && tab[1][2] == 'O' && tab[2][2] == 'O') ||
-        (tab[0][0] == 'O' && tab[1][1] == 'O' && tab[2][2] == 'O') ||
-        (tab[0][2] == 'O' && tab[1][1] == 'O' && tab[2][0] == 'O')) {
-        score[1]++;
-        printf("__________________________\n");
-        printf("Le joueur %c a gagne !!\n", joueur[1]);
-        affichage_score(score,joueur);
-        printf("__________________________\n");
-        return true;
-    } else {
-        return false;
-    }
+    return false;
 }
+
 
 /**
     * @brief Déroulement de la partie : 1 Pour jouer contre un ordinateur / 2 Pour jouer a deux sur un apareil
@@ -144,7 +184,7 @@ bool resultat(char tab[3][3],char joueur[2],int score[2]) {
     * @param mode resultat de la fonction mode en int
     * @return true
     */
-bool partie(char tab[3][3], char joueur[2],int score[2],int mode) {
+bool partie(char tab[3][3], char joueur[2],int score[2],int mode,int difficulter) {
     bool victoir = false;
     /*Déroulement d'une partie a 2 */
     if (mode == 2) {
@@ -187,8 +227,13 @@ bool partie(char tab[3][3], char joueur[2],int score[2],int mode) {
                 placement_joueur(tab, joueur[i % 2]);
             }
             else{
-                /*Le bot joue */
-                bot(tab, joueur[i % 2]);
+                if (difficulter == 1) {
+                    /*Le bot joue */
+                    bot_t1(tab, joueur[i % 2]);
+                }
+                else {
+                    bot_t2(tab, joueur[i%2],joueur);
+                }
             }
             affichage(tab);
             if (resultat(tab, joueur,score) == true) {
@@ -218,14 +263,14 @@ bool partie(char tab[3][3], char joueur[2],int score[2],int mode) {
      * @param score tableau de score
      * @param mode resultat de mode en int
      */
-void jouer_rounds(char tab[3][3], char joueur[2], int score[2],int mode) {
+void jouer_rounds(char tab[3][3], char joueur[2], int score[2],int mode,int difficulter) {
     int r;
     printf("Choisir le nombre de victoires pour gagner : ");
     scanf("%i", &r);/*Choisie le nombre de round */
 
     while (score[0] < r && score[1] < r) {
         reseat_grille(tab);
-        partie(tab, joueur, score,mode);
+        partie(tab, joueur, score,mode,difficulter);
     }
     if (score[0]>=r?
         printf("\n=== VICTOIRE FINALE DU JOUEUR %c ===\n", joueur[0]) :
@@ -235,19 +280,23 @@ void jouer_rounds(char tab[3][3], char joueur[2], int score[2],int mode) {
 
 
 int main(void) {
+    srand(time(NULL));
     char tab[3][3];
     int score[2]={0,0};
-    char joueur_1 = 'X', joueur_2 = 'O'; /* Choix de symbole utiliser par les joueur  */
-    char joueur[2] = {joueur_1, joueur_2};
-    srand(time(NULL));
-
+    char player_1 = 'X', player_2 = 'O'; /* Choix de symbole utiliser par les joueur  */
+    char joueur[2] = {player_1, player_2};
+    /*initialisation du mode et de la difficulter si besoin*/
+    int m=mode();
+    int d=0;
+    if (m == 1) {
+        d=difficulter();
+    }
 
 
     /* Lancement de la Partie  */
     reseat_grille(tab);
-    jouer_rounds(tab,joueur,score,mode());
+    jouer_rounds(tab,joueur,score,m,d);
 
 
     return 0;
 }
-
