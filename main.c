@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+
 /**
 *@brief permet de vider la grille
 *@param tab tableau 3 x 3
@@ -103,22 +104,22 @@ bool bot_t2(char tab[3][3],char player , char joueur[2] ){
     for (int i=1; i>=0;i--){
         for (int y=0; y<3;y++) {
             /*Contre ou gagne linéaire*/
-            if(tab[y][0] == joueur[i] && tab[y][1] == joueur[i] && tab[y][2] == ' '){tab[y][2]=player;return true;}
-            if(tab[y][2] == joueur[i] && tab[y][1] == joueur[i] && tab[y][0] == ' '){tab[y][0]=player;return true;}
-            if(tab[y][0] == joueur[i] && tab[y][2] == joueur[i] && tab[y][1] == ' '){tab[y][1]=player;return true;}
+            if(tab[y][0] == joueur[i] && tab[y][1] == joueur[i] && tab[y][2] == ' '){tab[y][2]=player; printf("le bot a jouer %i,%i\n", y, 2);return true;}
+            if(tab[y][2] == joueur[i] && tab[y][1] == joueur[i] && tab[y][0] == ' '){tab[y][0]=player; printf("le bot a jouer %i,%i\n", y, 0);return true; }
+            if(tab[y][0] == joueur[i] && tab[y][2] == joueur[i] && tab[y][1] == ' '){tab[y][1]=player; printf("le bot a jouer %i,%i\n", y, 1);return true;}
 
-            if(tab[0][y] == joueur[i] && tab[1][y] == joueur[i] && tab[2][y] == ' '){tab[2][y]=player;return true;}
-            if(tab[2][y] == joueur[i] && tab[1][y] == joueur[i] && tab[0][y] == ' '){tab[0][y]=player;return true;}
-            if(tab[0][y] == joueur[i] && tab[2][y] == joueur[i] && tab[1][y] == ' '){tab[1][y]=player;return true;}
+            if(tab[0][y] == joueur[i] && tab[1][y] == joueur[i] && tab[2][y] == ' '){tab[2][y]=player; printf("le bot a jouer %i,%i\n", 2, y);return true;}
+            if(tab[2][y] == joueur[i] && tab[1][y] == joueur[i] && tab[0][y] == ' '){tab[0][y]=player; printf("le bot a jouer %i,%i\n", 0, y);return true;}
+            if(tab[0][y] == joueur[i] && tab[2][y] == joueur[i] && tab[1][y] == ' '){tab[1][y]=player; printf("le bot a jouer %i,%i\n", 1, y);return true;}
         }
         /*Contre ou gagne diagonal*/
-        if (tab[0][0] == joueur[i] && tab[1][1] == joueur[i] && tab[2][2] == ' '){tab[2][2]=player;return true;}
-        if (tab[2][2] == joueur[i] && tab[1][1] == joueur[i] && tab[0][0] == ' '){tab[0][0]= player;return true;}
-        if (tab[2][2] == joueur[i] && tab[0][0] == joueur[i] && tab[1][1] == ' '){tab[1][1]= player;return true;}
+        if (tab[0][0] == joueur[i] && tab[1][1] == joueur[i] && tab[2][2] == ' '){tab[2][2]=player; printf("le bot a jouer %i,%i\n", 2, 2);return true;}
+        if (tab[2][2] == joueur[i] && tab[1][1] == joueur[i] && tab[0][0] == ' '){tab[0][0]=player; printf("le bot a jouer %i,%i\n", 0, 0);return true;}
+        if (tab[2][2] == joueur[i] && tab[0][0] == joueur[i] && tab[1][1] == ' '){tab[1][1]=player; printf("le bot a jouer %i,%i\n", 1, 1);return true;}
 
-        if (tab[0][2] == joueur[i] && tab[1][1] == joueur[i] && tab[2][0] == ' '){tab[2][0]=player;return true;}
-        if (tab[2][0] == joueur[i] && tab[1][1] == joueur[i] && tab[0][2] == ' '){tab[0][2]= player;return true;}
-        if (tab[2][0] == joueur[i] && tab[0][2] == joueur[i] && tab[1][1] == ' '){tab[1][1]= player;return true;}
+        if (tab[0][2] == joueur[i] && tab[1][1] == joueur[i] && tab[2][0] == ' '){tab[2][0]=player; printf("le bot a jouer %i,%i\n", 2, 0);return true;}
+        if (tab[2][0] == joueur[i] && tab[1][1] == joueur[i] && tab[0][2] == ' '){tab[0][2]=player; printf("le bot a jouer %i,%i\n", 0, 2);return true;}
+        if (tab[2][0] == joueur[i] && tab[0][2] == joueur[i] && tab[1][1] == ' '){tab[1][1]=player; printf("le bot a jouer %i,%i\n", 1, 1);return true;}
 
     }
     return bot_t1(tab, player);
@@ -141,6 +142,17 @@ int difficulter(void) {
         }
         else{printf("Le choix est invalide\n");}
     }
+}
+
+/**
+     * @brief demande le nombre de rounds
+     * @return
+     */
+int rounds(void) {
+    int r;
+    printf("Choisir le nombre de victoires pour gagner : ");
+    scanf("%i", &r);/*Choisie le nombre de round */
+    return r;
 }
 
 /**
@@ -168,116 +180,73 @@ bool resultat(char tab[3][3],char joueur[2],int score[2]) {
                 printf("Le joueur %c a gagne !!\n",joueur[i]);
                 affichage_score(score,joueur);
                 printf("__\n");
-                return true;
-            }
+                return true;}
         }
     }
     return false;
 }
 
-
 /**
-    * @brief Déroulement de la partie : 1 Pour jouer contre un ordinateur / 2 Pour jouer a deux sur un apareil
-    * @param tab tableau 3 x 3
-    * @param joueur tableau de joueur
-    * @param score tableau de score
-    * @param mode resultat de la fonction mode en int
-    * @return true
-    */
-bool partie(char tab[3][3], char joueur[2],int score[2],int mode,int difficulter) {
-    bool victoir = false;
-    /*Déroulement d'une partie a 2 */
-    if (mode == 2) {
-        for (int i = 0; i < 9; i++) {
-            /*
-             *Fait jouer les joueurs chaqu'un leur tour
-             * Si i est pair joueur 1 joue
-             * Si i est impair joueur 2 joue
-             */
-            placement_joueur(tab, joueur[i % 2]);
-            affichage(tab);
-            if (resultat(tab, joueur,score) == true) {
-                /*
-                 *Vérifie si quelqu'un a ganger
-                 * Si quelqu'un a gagner la partie est fini et la boucle s'arrete ('break')
-                 */
-                victoir = true;
-                return true;
+ * @brief Deroulement de la partie jusqu'au nombre de victoires vise
+ * @param tab Tableau 3 x 3
+ * @param joueur Tableau des symboles des joueurs
+ * @param round Nombre de victoires pour gagner
+ * @param score Tableau des scores
+ * @param mode 1 pour Solo (bot), 2 pour Duo
+ * @param difficulter 1 pour Facile, 2 pour Difficile
+ * @return true une fois la partie terminee
+ */
+bool partie(char tab[3][3], char joueur[2], int round, int score[2], int mode, int difficulter) {
+    int manches_jouees = 0;
 
-            }
-            }
-        if (victoir != true) {
-            printf("__________________________\n");
-            printf("Egalite !\n");
-            affichage_score(score,joueur);
-            printf("__________________________\n");
-            return true;
-            }
-        }
-    /*Déroulement d'une partie contre un bot */
-    if (mode == 1) {
+    while (score[0] < round && score[1] < round) {
+        manches_jouees++;
+        int start = (manches_jouees - 1) % 2;
+        char player[2] = { joueur[start], joueur[1 - start] };
+        bool manche_terminee = false;
 
-        for (int i=0; i<9; i++) {
-            /*
-             * i est pair le joueur joue
-             * i est impair le bot joue
-             */
-            if (i % 2==0) {
-                /*Le joueur joue*/
-                placement_joueur(tab, joueur[i % 2]);
-            }
-            else{
-                if (difficulter == 1) {
-                    /*Le bot joue */
-                    bot_t1(tab, joueur[i % 2]);
-                }
-                else {
-                    bot_t2(tab, joueur[i%2],joueur);
-                }
-            }
-            affichage(tab);
-            if (resultat(tab, joueur,score) == true) {
-                /*
-                 *Vérifie si quelqu'un a ganger
-                 * Si quelqu'un a gagner la partie est fini et la boucle s'arrete ('break')
-                 */
-                victoir = true;
-                return true;
-            }
-        }
-        if (victoir != true) {
-            /*Si personne n'a gagner afficher Egaliter */
-            printf("__________________________\n");
-            printf("Egalite !\n");
-            affichage_score(score,joueur);
-            printf("__________________________\n");
-            return true;
-        }
-    }
-}
-
-/**
-     * @brief fait tourner la partie tant que un joueur n'a pas un score de r
-     * @param tab tableau 3x3
-     * @param joueur tableau de joueur
-     * @param score tableau de score
-     * @param mode resultat de mode en int
-     */
-void jouer_rounds(char tab[3][3], char joueur[2], int score[2],int mode,int difficulter) {
-    int r;
-    printf("Choisir le nombre de victoires pour gagner : ");
-    scanf("%i", &r);/*Choisie le nombre de round */
-
-    while (score[0] < r && score[1] < r) {
         reseat_grille(tab);
-        partie(tab, joueur, score,mode,difficulter);
+        printf("\n--- Manche %d ---\n", manches_jouees);
+        affichage(tab);
+
+        for (int i = 0; i < 9; i++) {
+            char symbole_actif = player[i % 2];
+
+            if (mode == 2) {
+                placement_joueur(tab, symbole_actif);
+            } else {
+                /* En solo, joueur[0] ('X') est l'humain et joueur[1] ('O') est le bot */
+                if (symbole_actif == joueur[0]) {
+                    placement_joueur(tab, symbole_actif);
+                } else if (difficulter == 1) {
+                    bot_t1(tab, symbole_actif);
+                } else {
+                    bot_t2(tab, symbole_actif, joueur);
+                }
+            }
+
+            affichage(tab);
+            if (resultat(tab, joueur, score)) {
+                manche_terminee = true;
+                break;
+            }
+        }
+
+        if (!manche_terminee) {
+            printf("__________________________\n");
+            printf("Egalite !\n");
+            affichage_score(score, joueur);
+            printf("__________________________\n");
+        }
     }
-    if (score[0]>=r?
-        printf("\n=== VICTOIRE FINALE DU JOUEUR %c ===\n", joueur[0]) :
-        printf("\n=== VICTOIRE FINALE DU JOUEUR %c ===\n", joueur[1]));
 
+    if (score[0] >= round) {
+        printf("\n=== VICTOIRE FINALE DU JOUEUR %c ===\n", joueur[0]);
+    } else {
+        printf("\n=== VICTOIRE FINALE DU JOUEUR %c ===\n", joueur[1]);
+    }
+    return true;
 }
-
 
 int main(void) {
     srand(time(NULL));
@@ -291,11 +260,12 @@ int main(void) {
     if (m == 1) {
         d=difficulter();
     }
+    int r=rounds();
 
 
     /* Lancement de la Partie  */
     reseat_grille(tab);
-    jouer_rounds(tab,joueur,score,m,d);
+    partie(tab,joueur,r,score,m,d);
 
 
     return 0;
